@@ -1,8 +1,8 @@
-"""FORM LAB örnek video üreticisi (seslendirmesiz, 9:16).
+"""FORM LABX örnek video üreticisi (seslendirmesiz, 9:16).
 
 Kullanım (proje klasöründen):
     python3 -m src.video_renderer.sample_video
-Çıktı: RENDER/drafts/formlab_mit01_ornek.mp4
+Çıktı: RENDER/drafts/formlabx_mit01_ornek.mp4
 
 Yalnızca Pillow + numpy + FFmpeg kullanır; ücretli API çağrısı yapmaz.
 """
@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "RENDER" / "drafts" / "formlab_mit01_ornek.mp4"
+OUT = ROOT / "RENDER" / "drafts" / "formlabx_mit01_ornek.mp4"
 
 W, H, FPS = 1080, 1920, 30
 DURATION = 19.0
@@ -192,7 +192,7 @@ def render_frame(t: float, bg: Image.Image) -> Image.Image:
     # Sahne 1: logo girişi (0–3.2 sn)
     a = window(t, 0.0, 3.2)
     if a > 0:
-        logo, sp = "FORM LAB", 18
+        logo, sp = "FORM LABX", 18
         lw = spaced_width(d, logo, F_LOGO, sp)
         p = ease(t / 1.2)
         spaced(d, ((W - lw) / 2, 800 + (1 - p) * 30), logo, F_LOGO,
@@ -209,7 +209,7 @@ def render_frame(t: float, bg: Image.Image) -> Image.Image:
     ha = clamp((t - 3.2) / 0.5) * clamp((16.2 - t) / 0.5)
     if ha > 0:
         d.ellipse([MARGIN, 172, MARGIN + 14, 186], fill=MINT + (int(255 * ha),))
-        spaced(d, (MARGIN + 30, 160), "FORM LAB", F_LOGO_SM, WHITE + (int(255 * ha),), 6)
+        spaced(d, (MARGIN + 30, 160), "FORM LABX", F_LOGO_SM, WHITE + (int(255 * ha),), 6)
         tag = "FİTNESS MİTİ #01"
         tw = spaced_width(d, tag, F_TAG, 3)
         d.rounded_rectangle([W - MARGIN - tw - 36, 154, W - MARGIN, 204], radius=25,
@@ -255,7 +255,7 @@ def render_frame(t: float, bg: Image.Image) -> Image.Image:
         src = ["KAYNAK", "Schoenfeld & Contreras (2013)", "Strength and Conditioning Journal, 35(5)"]
         text_block(layer, t, 16.3, src[:1], F_TAG, MINT, MARGIN, 520, 50, a)
         text_block(layer, t, 16.45, src[1:], F_SMALL, GRAY, MARGIN, 575, 54, a)
-        logo, sp = "FORM LAB", 14
+        logo, sp = "FORM LABX", 14
         lw = spaced_width(d, logo, F_LOGO, sp)
         p = ease((t - 16.7) / 0.9)
         spaced(d, ((W - lw) / 2, 860 + (1 - p) * 30), logo, F_LOGO,

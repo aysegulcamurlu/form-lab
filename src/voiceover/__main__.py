@@ -1,4 +1,4 @@
-"""FORM LAB seslendirme komut satırı.
+"""FORM LABX seslendirme komut satırı.
 
 Kullanım (proje klasöründen):
   python -m src.voiceover status
@@ -26,7 +26,7 @@ def _budget(settings, ledger):
 
 def _print_budget(st) -> None:
     print(f"Ay: {st.month}")
-    print(f"FORM LAB hedef bütçesi: {st.budget} karakter "
+    print(f"FORM LABX hedef bütçesi: {st.budget} karakter "
           f"(uyarı {st.warn_limit}, durdurma {st.stop_limit})")
     print(f"Bu araçla kullanılan: {st.used_total} karakter (%{st.used_pct:.1f})")
     for u in VALID_USERS:
@@ -37,7 +37,7 @@ def _print_budget(st) -> None:
 
 def cmd_status(args) -> int:
     s = load_settings()
-    print("== FORM LAB seslendirme durumu ==")
+    print("== FORM LABX seslendirme durumu ==")
     print(f"Model: {s.model_id} | Dil: {s.language_code} | Çıktı: {s.output_format}")
     print(f"Ses ayarları: {s.voice_settings}")
     print(f"API anahtarı: {s.masked_key()}")
@@ -161,7 +161,7 @@ def cmd_account(args) -> int:
     used, limit = sub.get("character_count"), sub.get("character_limit")
     print(f"ElevenLabs hesabı (iki kullanıcının TOPLAMI): {used}/{limit} kredi kullanıldı")
     print(f"Plan: {sub.get('tier')}")
-    print("Bu, FORM LAB'in 8.000 karakterlik hedef bütçesinden ayrıdır.")
+    print("Bu, FORM LABX'in 8.000 karakterlik hedef bütçesinden ayrıdır.")
     return 0
 
 

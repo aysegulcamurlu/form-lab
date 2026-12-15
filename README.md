@@ -1,4 +1,4 @@
-# FORM LAB — Bilimin ışığında geliş.
+# FORM LABX — Bilimin ışığında geliş.
 *THE SCIENCE OF PERFORMANCE*
 
 Türkçe, yüz göstermeyen bilimsel fitness videoları (9:16) üretim projesi.
@@ -22,7 +22,7 @@ Video üretim hattı (altyazı, render) henüz geliştirilmedi.
 | `python3 -m unittest discover -s tests -t .` | Testler (API çağırmaz) | Ücretsiz |
 
 ## Kredi tasarruf kuralları
-- Aylık FORM LAB hedefi: 8.000 karakter · %70'te uyarı · %90'da (7.200) üretim durur.
+- Aylık FORM LABX hedefi: 8.000 karakter · %70'te uyarı · %90'da (7.200) üretim durur.
 - Aynı metin + aynı ses + aynı ayarlar ikinci kez üretilmez (SHA-256 hash).
 - Her üretim `ANALYTICS/voiceover_usage.jsonl` dosyasına kaydedilir:
   yerel karakter sayımı ve API'nin bildirdiği sayı **ayrı** tutulur.

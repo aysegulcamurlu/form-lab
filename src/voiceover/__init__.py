@@ -1,1 +1,1 @@
-"""FORM LAB seslendirme modülü (ElevenLabs)."""
+"""FORM LABX seslendirme modülü (ElevenLabs)."""

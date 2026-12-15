@@ -1,6 +1,6 @@
 """Kredi tasarruf sistemi: karakter sayımı, aylık bütçe, hash ile tekrar önleme.
 
-ÖNEMLİ: Buradaki bütçe, FORM LAB için kendi koyduğumuz 8.000 karakterlik
+ÖNEMLİ: Buradaki bütçe, FORM LABX için kendi koyduğumuz 8.000 karakterlik
 HEDEFTİR. ElevenLabs hesabındaki gerçek kalan kredi DEĞİLDİR. Defter yalnızca
 bu araçla yapılan üretimleri görür; ortak hesabın diğer kullanıcısının
 ElevenLabs sitesinden veya başka araçlardan yaptığı harcamaları göremez.

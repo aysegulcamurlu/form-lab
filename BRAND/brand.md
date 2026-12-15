@@ -1,6 +1,6 @@
-# FORM LAB — Marka Kimliği
+# FORM LABX — Marka Kimliği
 
-- **Marka adı:** FORM LAB
+- **Marka adı:** FORM LABX
 - **Slogan (TR):** Bilimin ışığında geliş.
 - **Slogan (EN):** THE SCIENCE OF PERFORMANCE
 
