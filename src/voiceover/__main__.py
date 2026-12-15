@@ -15,7 +15,8 @@ from pathlib import Path
 
 from .client import ElevenLabsClient, ElevenLabsError
 from .config import LEDGER_FILE, PROJECT_ROOT, VALID_USERS, VOICEOVER_DIR, load_settings
-from .ledger import Ledger, content_hash, count_characters, current_month, normalize_text
+from .ledger import (Ledger, apply_pronunciations, content_hash, count_characters,
+                     current_month, normalize_text)
 
 CONFIRM_WORD = "EVET"
 
@@ -58,8 +59,9 @@ def _read_text(path_str: str) -> str:
 
 def cmd_estimate(args) -> int:
     s = load_settings()
-    text = _read_text(args.file)
+    text = apply_pronunciations(normalize_text(_read_text(args.file)), s.pronunciations)
     n = count_characters(text)
+    print(f"Seslendirilecek metin: {text}")
     st = _budget(s, Ledger(LEDGER_FILE))
     level, msg = st.check(n)
     print(f"Metin karakter sayısı: {n}")
@@ -82,7 +84,7 @@ def cmd_generate(args, input_fn=input, client_factory=ElevenLabsClient) -> int:
         print("Üretim yapılamaz, eksik ayar: " + ", ".join(missing))
         return 1
 
-    text = normalize_text(_read_text(args.file))
+    text = apply_pronunciations(normalize_text(_read_text(args.file)), s.pronunciations)
     if not text:
         print("Metin boş.")
         return 1

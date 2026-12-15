@@ -8,7 +8,7 @@ from unittest import mock
 
 from src.voiceover import __main__ as cli
 from src.voiceover.client import TTSResult
-from src.voiceover.ledger import Ledger, content_hash, count_characters
+from src.voiceover.ledger import Ledger, apply_pronunciations, content_hash, count_characters
 
 SCRIPT = Path(__file__).resolve().parents[1] / "CONTENT/scripts/ornek_test.txt"
 
@@ -49,6 +49,11 @@ class VoiceoverTests(unittest.TestCase):
 
     def test_character_count_includes_spaces(self):
         self.assertEqual(count_characters("  ab c \n"), 4)
+
+    def test_pronunciation(self):
+        rules = {"FORM LABX": "Form Lab Ekis"}
+        self.assertEqual(apply_pronunciations("Bu FORM LABX. form labx!", rules),
+                         "Bu Form Lab Ekis. Form Lab Ekis!")
 
     def test_hash_changes_with_voice(self):
         a = content_hash("x", "v1", "m", {}, "tr", "mp3")

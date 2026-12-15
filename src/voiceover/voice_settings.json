@@ -13,5 +13,8 @@
     "monthly_character_budget": 8000,
     "warn_at_percent": 70,
     "stop_at_percent": 90
+  },
+  "pronunciations": {
+    "FORM LABX": "Form Lab Ekis"
   }
 }

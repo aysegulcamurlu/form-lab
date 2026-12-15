@@ -31,6 +31,7 @@ class Settings:
     monthly_budget: int
     warn_pct: float
     stop_pct: float
+    pronunciations: dict = field(default_factory=dict)
     api_key: str = field(default="", repr=False)  # repr=False: print'te görünmez
     user_label: str = "A"
 
@@ -61,6 +62,7 @@ def load_settings(settings_file: Path = SETTINGS_FILE) -> Settings:
         monthly_budget=int(budget.get("monthly_character_budget", 8000)),
         warn_pct=float(budget.get("warn_at_percent", 70)),
         stop_pct=float(budget.get("stop_at_percent", 90)),
+        pronunciations=data.get("pronunciations", {}),
         api_key=os.environ.get("ELEVENLABS_API_KEY", ""),
         user_label=user,
     )

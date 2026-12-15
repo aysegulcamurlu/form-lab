@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,14 @@ def normalize_text(text: str) -> str:
     # Satır sonlarını birleştir, baş/son boşlukları kırp. İç boşluklara dokunma
     # (seslendirmede duraklamaları etkileyebilir).
     return text.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+
+def apply_pronunciations(text: str, rules: dict) -> str:
+    """Ekranda yazılan ifadeyi seslendirmede okunacak hâline çevirir.
+    Örn. "FORM LABX" -> "Form Lab Ekis". Büyük/küçük harf duyarsız."""
+    for written, spoken in (rules or {}).items():
+        text = re.sub(re.escape(written), spoken, text, flags=re.IGNORECASE)
+    return text
 
 
 def count_characters(text: str) -> int:
