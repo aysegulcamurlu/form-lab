@@ -1,0 +1,17 @@
+{
+  "model_id": "eleven_flash_v2_5",
+  "language_code": "tr",
+  "voice_id": "",
+  "voice_settings": {
+    "stability": 0.55,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "speed": 1.0
+  },
+  "output_format": "mp3_44100_128",
+  "budget": {
+    "monthly_character_budget": 8000,
+    "warn_at_percent": 70,
+    "stop_at_percent": 90
+  }
+}

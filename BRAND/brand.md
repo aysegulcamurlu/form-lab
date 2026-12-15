@@ -1,0 +1,23 @@
+# FORM LAB — Marka Kimliği
+
+- **Marka adı:** FORM LAB
+- **Slogan (TR):** Bilimin ışığında geliş.
+- **Slogan (EN):** THE SCIENCE OF PERFORMANCE
+
+## Görsel stil
+- Premium bilimsel medya
+- Koyu grafit arka plan
+- Beyaz ve açık gri tipografi
+- Az miktarda mint yeşili vurgu
+- Gerçekçi veya stilize 3D anatomi animasyonları
+- Sinematik kamera hareketleri
+- Dikey 9:16 (1080×1920)
+
+## İçerik başlıkları
+Kas gelişimi ve hipertrofi · İnsan anatomisi · Egzersiz biyomekaniği ·
+Antrenman bilimi · Beslenme ve supplementler · Fitness mitleri
+
+## İlkeler
+- Yüz gösterilmez; dil Türkçe.
+- Her bilimsel iddia RESEARCH/sources içinde kaynağa bağlanır.
+- Onay olmadan yayın yapılmaz.

@@ -1,0 +1,23 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Büyük medya dosyaları (git yerine bulut depolama önerilir)
+ASSETS/voiceovers/*.mp3
+ASSETS/footage/*
+!ASSETS/footage/.gitkeep
+RENDER/drafts/*
+!RENDER/drafts/.gitkeep
+RENDER/final/*
+!RENDER/final/.gitkeep
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
