@@ -333,10 +333,6 @@ class Draft:
         spaced(d, ((W - lw) / 2, 760 + (1 - p) * 30), logo, fl, WHITE + (int(255 * p),), sp)
         lwid = 120 * ease((t - 0.5) / 0.8)
         d.rectangle([W / 2 - lwid / 2, 965, W / 2 + lwid / 2, 967], fill=MINT + (255,))
-        s = "Bilimin ışığında geliş."
-        fs = F(SERIF_I, 64)
-        d.text(((W - d.textlength(s, font=fs)) / 2, 1000), s, font=fs,
-               fill=GRAY + (int(255 * ease((t - 2.1) / 0.8)),))
         src = "Morton ve ark. 2016 · Schoenfeld ve ark. 2017"
         fsrc = F(SANS, 28, 500)
         d.text(((W - d.textlength(src, font=fsrc)) / 2, 1560), src, font=fsrc,

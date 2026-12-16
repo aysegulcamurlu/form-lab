@@ -1,7 +1,6 @@
 # FORM LABX — Marka Kimliği
 
 - **Marka adı:** FORM LABX
-- **Slogan (TR):** Bilimin ışığında geliş.
 - **Slogan (EN):** THE SCIENCE OF PERFORMANCE
 
 ## Görsel stil
@@ -25,3 +24,5 @@ Antrenman bilimi · Beslenme ve supplementler · Fitness mitleri
 ## Geri bildirim kaydı
 - 16 Ara 2026: İlk örnek videonun (Mit #01) görsel stili ve yazı tipleri (Inter) beğenilmedi.
   Üretime geçmeden önce yeni görsel yön ve yazı tipi seçilecek.
+- 16 Ara 2026: Seslendirmede marka "Form Lab Ekis" değil **"Form Lab"** diye okunacak.
+  Türkçe slogan ("Bilimin ışığında geliş.") kaldırıldı; videolarda ve seslendirmede kullanılmaz.

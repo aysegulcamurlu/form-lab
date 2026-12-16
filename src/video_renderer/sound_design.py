@@ -204,6 +204,11 @@ def find_music():
 def mix_02():
     from src.video_renderer.draft_02 import DURATION, OUT, VOICE
 
+    # Eski seslendirmenin sonundaki "Form Lab Ekis. Bilimin ışığında geliş." kısmı
+    # kesilir (76,7 sn'den itibaren). Yeni seslendirmelerde metin zaten "FORM LABX." ile biter.
+    voice_end = 76.65
+    vtrim = f"atrim=end={voice_end},afade=t=out:st={voice_end - 0.05}:d=0.05,"
+
     lib = build_library()
     sfx_path = ROOT / "RENDER" / "drafts" / "formlabx_02_sfx.wav"
     write_wav(sfx_path, render_sfx_track(lib, cue_list_02(), DURATION))
@@ -214,7 +219,7 @@ def mix_02():
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         fc = (
-            "[1:a]aresample=44100,apad,asplit=2[v][vsc];"
+            f"[1:a]{vtrim}aresample=44100,apad,asplit=2[v][vsc];"
             # Müzik: -20 dB taban, konuşma sırasında ek ~6–8 dB kısılır, sonda yavaşça söner
             f"[3:a]aresample=44100,volume=-20dB,afade=t=out:st={DURATION - 4}:d=4[m];"
             "[m][vsc]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[md];"
@@ -222,7 +227,7 @@ def mix_02():
             "loudnorm=I=-14:TP=-1.5:LRA=11[a]"
         )
     else:
-        fc = ("[1:a]aresample=44100,apad[v];"
+        fc = (f"[1:a]{vtrim}aresample=44100,apad[v];"
               "[v][2:a]amix=inputs=2:normalize=0:duration=first,"
               "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc,

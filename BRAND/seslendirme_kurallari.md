@@ -24,7 +24,7 @@ Amaç: Kerem'in sesi robot gibi değil, konuyu bilen ve karşısındakine anlata
 - `1,6 g/kg` → "kilogram başına bir virgül altı gram"
 - `%30` → "yüzde otuz"
 - `3 dk` → "üç dakika"
-- Kısaltmalar okunuşuyla: `DOMS` → "doms"; marka: `FORM LABX` → "Form Lab Ekis" (otomatik)
+- Kısaltmalar okunuşuyla: `DOMS` → "doms"; marka: `FORM LABX` → "Form Lab" (otomatik)
 - Yabancı terimler ilk geçişte Türkçesiyle: "hipertrofi, yani kas büyümesi"
 
 ## 4. Yapı (35–45 saniye)
@@ -32,7 +32,7 @@ Amaç: Kerem'in sesi robot gibi değil, konuyu bilen ve karşısındakine anlata
 2. **Kısa cevap:** "Hayır." / "Kısmen."
 3. **Bilim:** 2–3 kısa cümle; çalışmayı basitçe anlat
 4. **Uygulama:** "Peki ne yapmalısın?" ve tek bir somut öneri
-5. **Kapanış:** "Form Lab Ekis. Bilimin ışığında geliş."
+5. **Kapanış:** "FORM LABX." (okunuşu: "Form Lab"; slogan söylenmez)
 
 ## 5. Ses ayarları (deneme planı)
 - Şu an: Stability 0.55 · Similarity 0.75 · Style 0 · Speed 1.0

@@ -263,10 +263,6 @@ def render_frame(t: float, bg: Image.Image) -> Image.Image:
         line_w = 360 * ease((t - 17.0) / 0.8)
         d.rectangle([W / 2 - line_w / 2, 1025, W / 2 + line_w / 2, 1029],
                     fill=MINT + (int(255 * a),))
-        slogan = "Bilimin ışığında geliş."
-        sw = d.textlength(slogan, font=F_BODY)
-        d.text(((W - sw) / 2, 1060), slogan, font=F_BODY,
-               fill=WHITE + (int(255 * a * ease((t - 17.3) / 0.8)),))
 
     # İnce ilerleme çubuğu (üstte)
     d.rectangle([0, 0, W * clamp(t / DURATION), 6], fill=MINT + (200,))

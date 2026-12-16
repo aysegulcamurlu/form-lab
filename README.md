@@ -1,4 +1,4 @@
-# FORM LABX — Bilimin ışığında geliş.
+# FORM LABX
 *THE SCIENCE OF PERFORMANCE*
 
 Türkçe, yüz göstermeyen bilimsel fitness videoları (9:16) üretim projesi.
@@ -24,7 +24,7 @@ Video üretim hattı (altyazı, render) henüz geliştirilmedi.
 ## Kredi tasarruf kuralları
 - Aylık FORM LABX hedefi: 25.000 karakter · %70'te (17.500) uyarı · %90'da (22.500) üretim durur.
   Bütçe `src/voiceover/voice_settings.json` dosyasından değiştirilebilir.
-- Senaryoda "FORM LABX" yazılır; seslendirmede otomatik olarak "Form Lab Ekis" okunur
+- Senaryoda "FORM LABX" yazılır; seslendirmede otomatik olarak "Form Lab" okunur
   (`voice_settings.json` > `pronunciations`).
 - Aynı metin + aynı ses + aynı ayarlar ikinci kez üretilmez (SHA-256 hash).
 - Her üretim `ANALYTICS/voiceover_usage.jsonl` dosyasına kaydedilir:

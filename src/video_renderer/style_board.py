@@ -106,7 +106,6 @@ def style_a(scene: str) -> Image.Image:
     else:  # outro
         center(d, 760, "FORM LABX", F(serif, 170), WHITE, sp=10)
         d.rectangle([W / 2 - 60, 975, W / 2 + 60, 977], fill=MINT)
-        center(d, 1010, "Bilimin ışığında geliş.", F(serif_i, 64), GRAY)
         center(d, 1600, "THE SCIENCE OF PERFORMANCE", F(sans, 26, 700), DIM, sp=6)
     return im
 
@@ -166,7 +165,6 @@ def style_b(scene: str) -> Image.Image:
     else:
         center(d, 780, "FORM LABX", F(grot, 150, 700), WHITE)
         center(d, 960, "THE SCIENCE OF PERFORMANCE", F(mono, 30, 600), MINT, sp=4)
-        center(d, 1040, "Bilimin ışığında geliş.", F(grot, 52, 500), GRAY)
     return im
 
 
@@ -210,10 +208,6 @@ def style_c(scene: str) -> Image.Image:
         d.text((M, 1320), "MORTON VE ARK., J APPL PHYSIOL, 2016", font=F(med, 32), fill=DIM)
     else:
         center(d, 760, "FORM LABX", F(blk, 200), WHITE)
-        slogan, sf = "BİLİMİN IŞIĞINDA GELİŞ.", F(blk, 62)
-        bw = d.textlength(slogan, font=sf) + 48
-        d.rectangle([(W - bw) / 2, 1004, (W + bw) / 2, 1092], fill=MINT)
-        center(d, 1010, slogan, sf, dark)
         center(d, 1130, "THE SCIENCE OF PERFORMANCE", F(bold, 36), GRAY, sp=4)
     return im
 

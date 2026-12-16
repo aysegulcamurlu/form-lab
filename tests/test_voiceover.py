@@ -51,9 +51,9 @@ class VoiceoverTests(unittest.TestCase):
         self.assertEqual(count_characters("  ab c \n"), 4)
 
     def test_pronunciation(self):
-        rules = {"FORM LABX": "Form Lab Ekis"}
+        rules = {"FORM LABX": "Form Lab"}
         self.assertEqual(apply_pronunciations("Bu FORM LABX. form labx!", rules),
-                         "Bu Form Lab Ekis. Form Lab Ekis!")
+                         "Bu Form Lab. Form Lab!")
 
     def test_hash_changes_with_voice(self):
         a = content_hash("x", "v1", "m", {}, "tr", "mp3")

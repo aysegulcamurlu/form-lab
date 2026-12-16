@@ -23,7 +23,7 @@ def normalize_text(text: str) -> str:
 
 def apply_pronunciations(text: str, rules: dict) -> str:
     """Ekranda yazılan ifadeyi seslendirmede okunacak hâline çevirir.
-    Örn. "FORM LABX" -> "Form Lab Ekis". Büyük/küçük harf duyarsız."""
+    Örn. "FORM LABX" -> "Form Lab". Büyük/küçük harf duyarsız."""
     for written, spoken in (rules or {}).items():
         text = re.sub(re.escape(written), spoken, text, flags=re.IGNORECASE)
     return text

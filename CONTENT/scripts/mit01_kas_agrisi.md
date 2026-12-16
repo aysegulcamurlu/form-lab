@@ -8,7 +8,7 @@
 3. Hayır. Kas ağrısı (DOMS), kas gelişiminin güvenilir bir göstergesi değildir.
    Ağrı; alışık olmadığın hareketler ve eksantrik yüklenmeyle artar, vücut alıştıkça azalır.
 4. Daha iyi gösterge: haftalar içinde artan ağırlık ve tekrar sayısı. (temsili grafik)
-5. Kaynak + Bilimin ışığında geliş.
+5. Kaynak + FORM LABX logosu
 
 ## Kaynak
 - Schoenfeld BJ, Contreras B. *Is postexercise muscle soreness a valid indicator

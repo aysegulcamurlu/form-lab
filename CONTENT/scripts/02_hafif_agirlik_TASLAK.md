@@ -19,7 +19,7 @@ Ama bir farkı unutma. Maksimum kuvvette, ağır yük hâlâ önde. Hedefin daha
 
 Peki sen ne yapmalısın? Eklemlerin hassassa ya da evde çalışıyorsan, hafif ağırlık bir mazeret değil, bir araç. Tek şartı var: Setleri, tükenişe yakın bitir.
 
-Form Lab Ekis. Bilimin ışığında geliş.
+FORM LABX.
 
 ## Ekran planı
 
