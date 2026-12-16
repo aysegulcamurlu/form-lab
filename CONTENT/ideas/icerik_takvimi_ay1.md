@@ -3,14 +3,14 @@
 **Dönem:** 21 Aralık 2026 – 15 Ocak 2027 · **Sıklık:** haftada 3 video (Pzt · Çar · Cum)
 **Platformlar:** Aynı 9:16 video TikTok, Instagram Reels ve YouTube Shorts'a ayrı ayrı yüklenir
 (tek üretim, üç paylaşım). Başlık, açıklama ve hashtag'ler platforma göre uyarlanır.
-**Video süresi:** 35–45 sn · **Seslendirme:** video başına ~450–550 karakter
+**Video süresi:** ~60–70 sn (derin format) · **Seslendirme:** video başına ~1.000–1.100 karakter
 **Paylaşım saati (başlangıç önerisi):** 19:00–21:00 (TSİ). İlk 2 haftanın verisine göre güncellenecek.
 
 ## Bütçe kontrolü
-12 video × ~550 karakter ≈ **6.600 karakter**. Bu, %90 durdurma sınırının (7.200) altında
-ve yaklaşık 600 karakterlik bir düzeltme payı bırakıyor. Bir video yeniden seslendirilirse pay azalır.
-> Not: İlk testte 124 karakter yaklaşık 25 ElevenLabs kredisi tuttu. Hesapta 51.140 kredi var.
-> İsterseniz 8.000 karakterlik iç bütçeyi daha sonra birlikte yükseltebiliriz.
+Aylık bütçe **15.000 karakter** (16 Ara 2026'da 8.000'den yükseltildi) · %70'te (10.500) uyarı · %90'da (13.500) durdurma.
+12 video × ~1.070 karakter ≈ **12.800 karakter** ve 16 Aralık'taki 124 karakterlik test. Düzeltme payı yaklaşık **575 karakter**,
+yani yarım video kadar. Bu yüzden senaryolar onaylanmadan seslendirme yapılmayacak; ses ayarı denemeleri kısa metinlerle yapılacak.
+> İlk testte 124 karakter yaklaşık 25 ElevenLabs kredisi tuttu. Bu orana göre ay boyunca yaklaşık 2.600–3.000 kredi harcanır.
 
 ## Takvim
 

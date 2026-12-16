@@ -163,7 +163,7 @@ def cmd_account(args) -> int:
     used, limit = sub.get("character_count"), sub.get("character_limit")
     print(f"ElevenLabs hesabı (iki kullanıcının TOPLAMI): {used}/{limit} kredi kullanıldı")
     print(f"Plan: {sub.get('tier')}")
-    print("Bu, FORM LABX'in 8.000 karakterlik hedef bütçesinden ayrıdır.")
+    print("Bu, FORM LABX'in kendi aylık karakter bütçesinden ayrıdır.")
     return 0
 
 

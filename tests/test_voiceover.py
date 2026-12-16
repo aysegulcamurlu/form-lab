@@ -84,9 +84,11 @@ class VoiceoverTests(unittest.TestCase):
         self.assertEqual(st.used_by_user["B"], 5000)
 
     def test_stop_blocks_api_call(self):
+        s = cli.load_settings()
+        stop_limit = int(s.monthly_budget * s.stop_pct / 100)
         Ledger(self.tmp / "usage.jsonl").append(
             {"month": cli.current_month(), "status": "success", "user": "A",
-             "chars_local": 7200})
+             "chars_local": stop_limit})
         self.assertEqual(self.run_gen(), 2)
         self.assertEqual(FakeClient.calls, 0)
 

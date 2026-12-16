@@ -10,7 +10,7 @@
   },
   "output_format": "mp3_44100_128",
   "budget": {
-    "monthly_character_budget": 8000,
+    "monthly_character_budget": 15000,
     "warn_at_percent": 70,
     "stop_at_percent": 90
   },
