@@ -1,0 +1,48 @@
+{
+  "hafta": "1. hafta · 21–25 Aralık 2026",
+  "saat_notu": "Öneri: 19:30 (TSİ). İlk 2 haftanın izlenme verisine göre saat güncellenecek.",
+  "videolar": [
+    {
+      "no": "01",
+      "dosya": "formlabx_01_kas_agrisi.mp4",
+      "tarih": "Pazartesi 21 Aralık 2026 · 19:30",
+      "konu": "FİTNESS MİTİ · Kas ağrısı",
+      "kapak_yazisi": "Kas ağrısı = gelişim mi?",
+      "tiktok": "Kasın ağrımıyorsa antrenman boşa mı gitti? 🤔 Bilim başka bir şey söylüyor. Asıl ölçü: ilerleme.",
+      "instagram": "Kasın ağrımıyorsa antrenman boşa mı gitti?\n\nGecikmiş kas ağrısı (DOMS) genellikle antrenmandan 1–2 gün sonra başlar ve en çok alışık olmadığın hareketlerde görülür. Aynı antrenmanı tekrarladıkça ağrı azalır ama gelişim durmaz.\n\nAsıl ölçü: haftalar içinde aynı harekette daha fazla ağırlık ya da tekrar.\n\nKaynak: Schoenfeld & Contreras, Strength Cond J, 2013 · Flann ve ark., 2011\n\nKaydet, antrenman günlüğünü tutmaya bugün başla.",
+      "youtube_baslik": "Kasın ağrımıyorsa antrenman boşa mı gitti? #shorts",
+      "youtube_aciklama": "Kas ağrısı gelişimin güvenilir bir göstergesi değil. Asıl ölçü: ilerleme.\nKaynak: Schoenfeld & Contreras, Strength Cond J, 2013 · Flann ve ark., 2011",
+      "hashtag_tiktok": "#fitness #kasağrısı #sporbilimi #fitnessmiti #formlabx",
+      "hashtag_instagram": "#fitness #kasağrısı #doms #antrenman #sporbilimi #fitnessmiti #hipertrofi #gym #spor #vücutgeliştirme #formlabx",
+      "hashtag_youtube": "#shorts #fitness #sporbilimi"
+    },
+    {
+      "no": "02",
+      "dosya": "formlabx_02_hafif_agirlik.mp4",
+      "tarih": "Çarşamba 23 Aralık 2026 · 19:30",
+      "konu": "HİPERTROFİ · Hafif ağırlık",
+      "kapak_yazisi": "Hafif ağırlıkla kas yapılır mı?",
+      "tiktok": "Hafif ağırlıkla kas yapılmaz mı? 🏋️ 12 haftalık çalışmanın sonucu şaşırtabilir. Tek şart: setleri tükenişe yakın bitir.",
+      "instagram": "Hafif ağırlıkla kas yapılmaz mı?\n\nAntrenmanlı 49 erkek 12 hafta boyunca ya hafif (%30–50) ya da ağır (%75–90) yükle çalıştı. İki grup da her seti tükenişe kadar sürdürdü. Kas büyümesi iki grupta da benzerdi.\n\nAma maksimum kuvvette ağır yük hâlâ önde.\n\nEklemlerin hassassa ya da evde çalışıyorsan hafif ağırlık bir mazeret değil, bir araç.\n\nKaynak: Morton ve ark., J Appl Physiol, 2016 · Schoenfeld ve ark., J Strength Cond Res, 2017 (meta-analiz)",
+      "youtube_baslik": "Hafif ağırlıkla kas yapılır mı? Bilim ne diyor #shorts",
+      "youtube_aciklama": "Setler tükenişe yakın bitirildiğinde hafif ve ağır yük benzer kas büyümesi sağlayabilir; kuvvette ağır yük önde.\nKaynak: Morton ve ark., 2016 · Schoenfeld ve ark., 2017",
+      "hashtag_tiktok": "#fitness #hipertrofi #evdespor #sporbilimi #formlabx",
+      "hashtag_instagram": "#fitness #hipertrofi #kasyapmak #evdespor #antrenman #sporbilimi #gym #spor #ağırlıkantrenmanı #vücutgeliştirme #formlabx",
+      "hashtag_youtube": "#shorts #hipertrofi #fitness"
+    },
+    {
+      "no": "03",
+      "dosya": "formlabx_03_protein.mp4",
+      "tarih": "Cuma 25 Aralık 2026 · 19:30",
+      "konu": "BESLENME · Protein",
+      "kapak_yazisi": "Günde ne kadar protein?",
+      "tiktok": "Kas için günde ne kadar protein? 🥚 49 çalışmayı birleştiren meta-analiz bir sınır buldu. 70 kg için ≈112 g.",
+      "instagram": "Kas yapmak için günde ne kadar protein yemelisin?\n\n49 çalışmayı ve 1.863 katılımcıyı birleştiren meta-analize göre, direnç antrenmanı yapanlarda kas kazanımına katkı yaklaşık 1,6 g/kg/gün civarında belirgin şekilde azalıyor. İşi garantiye almak isteyenler için 2,2 g/kg'a kadar makul.\n\nÖrnek: 70 kg × 1,6 g ≈ 112 g protein / gün\n\nUnutma: Sinyali antrenman verir, protein yapı taşıdır.\n\nBöbrek rahatsızlığın varsa beslenmeni değiştirmeden önce doktoruna danış. Bu içerik tıbbi tavsiye değildir.\n\nKaynak: Morton ve ark., Br J Sports Med, 2018 (meta-analiz)",
+      "youtube_baslik": "Kas için günde ne kadar protein? Meta-analiz cevabı #shorts",
+      "youtube_aciklama": "Yaklaşık 1,6 g/kg/gün sonrasında ek fayda belirgin şekilde azalıyor; 2,2 g/kg'a kadar makul. Tıbbi tavsiye değildir.\nKaynak: Morton ve ark., Br J Sports Med, 2018",
+      "hashtag_tiktok": "#protein #beslenme #fitness #sporbilimi #formlabx",
+      "hashtag_instagram": "#protein #beslenme #sporbeslenmesi #fitness #kasyapmak #sporbilimi #hipertrofi #gym #sağlıklıbeslenme #spor #formlabx",
+      "hashtag_youtube": "#shorts #protein #beslenme"
+    }
+  ]
+}

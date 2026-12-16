@@ -28,11 +28,14 @@ f_sym = F(SANS, 70, 600)  # ≠ gibi semboller için (serif fontta yok)
 class Draft01(Draft):
     # Sahne sınırları seslendirmedeki cümle başlangıçlarına göre (sessizlik analizi)
     SCENES = [
-        ("hook", 0.0, 10.7),
-        ("doms", 10.7, 24.1),
+        ("hook", 0.0, 4.6),
+        ("myth", 4.6, 10.7),
+        ("doms", 10.7, 17.4),
+        ("doms2", 17.4, 24.1),
         ("adapt", 24.1, 32.7),
         ("study", 32.7, 47.6),
-        ("progress", 47.6, 57.0),
+        ("log", 47.6, 53.0),
+        ("progress", 53.0, 57.0),
         ("close", 57.0, 61.5),
         ("outro", 61.5, 65.5),
     ]
@@ -44,6 +47,9 @@ class Draft01(Draft):
         self.kb_hook = KenBurns(IMGS / "1_kanca_agri.png", 1.0, 1.12, (0.5, 0.6), (0.46, 0.64))
         self.kb_doms = KenBurns(IMGS / "2_eksantrik.png", 1.05, 1.2, (0.55, 0.5), (0.6, 0.46))
         self.kb_prog = KenBurns(IMGS / "3_plaka.png", 1.02, 1.15, (0.55, 0.35), (0.5, 0.32))
+        self.kb_myth = KenBurns(IMGS / "4_merdiven.png", 1.0, 1.1, (0.5, 0.55), (0.52, 0.6))
+        self.kb_rdl = KenBurns(IMGS / "5_rdl.png", 1.04, 1.16, (0.5, 0.5), (0.45, 0.52))
+        self.kb_log = KenBurns(IMGS / "6_defter.png", 1.0, 1.12, (0.5, 0.45), (0.5, 0.5))
 
     def hook(self, t, dur):
         im = shade(self.kb_hook.frame(t / dur), top=1.0, bottom=0.35, overall=0.08)
@@ -53,9 +59,16 @@ class Draft01(Draft):
         appear(d, t, 0.3, (M, 435), "Kasın ağrımıyorsa", f_hook, WHITE)
         rich_line(d, t, 0.9, (M, 570), [("antrenman ", f_hook, WHITE)])
         rich_line(d, t, 1.4, (M, 700), [("boşa", f_hook_i, MINT), (" mı gitti?", f_hook, WHITE)])
-        appear(d, t, 4.8, (M, 880), "Çoğu insan öyle düşünüyor.", f_body, GRAY)
-        rich_line(d, t, 7.6, (M, 940), [("Ama ağrı, ", F(SANS, 44, 500), WHITE),
-                                         ("iyi bir gösterge değil.", F(SANS, 44, 700), MINT)])
+        return im, lay
+
+    def myth(self, t, dur):
+        im = shade(self.kb_myth.frame(t / dur), top=1.0, bottom=0.3, overall=0.1)
+        lay = Image.new("RGBA", (W, H))
+        d = ImageDraw.Draw(lay)
+        appear(d, t, 0.2, (M, 420), "Çoğu insan", f_big, WHITE)
+        appear(d, t, 0.5, (M, 525), "öyle düşünüyor.", f_big, WHITE)
+        rich_line(d, t, 3.0, (M, 700), [("Ama ağrı, ", F(SANS, 48, 500), WHITE)])
+        rich_line(d, t, 3.6, (M, 770), [("iyi bir gösterge değil.", F(SANS, 48, 800), MINT)])
         return im, lay
 
     def doms(self, t, dur):
@@ -65,10 +78,16 @@ class Draft01(Draft):
         appear(d, t, 0.25, (M, 1080), "GECİKMİŞ KAS AĞRISI · DOMS", f_lab_b, MINT)
         appear(d, t, 1.6, (M, 1130), "Gecikmiş kas ağrısı", f_big, WHITE)
         appear(d, t, 3.6, (M, 1250), "Antrenmandan 1–2 gün sonra başlar.", f_body, GRAY)
-        appear(d, t, 6.9, (M, 1360), "En çok:", f_body, WHITE)
-        for i, (ts, txt) in enumerate([(7.6, "Alışık olmadığın hareketlerde"),
-                                       (9.6, "Ağırlığı indirirken (eksantrik faz)")]):
-            y = 1430 + i * 80
+        return im, lay
+
+    def doms2(self, t, dur):
+        im = shade(self.kb_rdl.frame(t / dur), top=0.4, bottom=1.0, overall=0.1)
+        lay = Image.new("RGBA", (W, H))
+        d = ImageDraw.Draw(lay)
+        appear(d, t, 0.15, (M, 1250), "En çok:", f_big, WHITE)
+        for i, (ts, txt) in enumerate([(0.9, "Alışık olmadığın hareketlerde"),
+                                       (2.9, "Ağırlığı indirirken (eksantrik faz)")]):
+            y = 1390 + i * 80
             p = ease((t - ts) / 0.6)
             if p > 0:
                 d.rectangle([M, y + 22, M + 14, y + 36], fill=MINT + (int(255 * p),))
@@ -131,12 +150,12 @@ class Draft01(Draft):
         appear(d, t, 11.9, (M, 1560), "Çubuklar temsilidir.", F(SANS, 30, 500), DIM)
         return im, lay
 
-    def progress(self, t, dur):
-        im = shade(self.kb_prog.frame(t / dur), top=0.35, bottom=1.0, overall=0.1)
+    def log(self, t, dur):
+        im = shade(self.kb_log.frame(t / dur), top=1.0, bottom=1.0, overall=0.15)
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
-        appear(d, t, 0.4, (M, 960), "Peki geliştiğini", f_big, WHITE)
-        rich_line(d, t, 0.8, (M, 1065), [("nasıl ", f_big, WHITE), ("anlarsın?", f_big_i, MINT)])
+        appear(d, t, 0.4, (M, 400), "Peki geliştiğini", f_big, WHITE)
+        rich_line(d, t, 0.8, (M, 505), [("nasıl ", f_big, WHITE), ("anlarsın?", f_big_i, MINT)])
         appear(d, t, 2.6, (M, 1220), "ANTRENMAN GÜNLÜĞÜ · ÖRNEK", f_lab, GRAY)
         rows = [("1. hafta", "60 kg × 8"), ("4. hafta", "65 kg × 8"), ("8. hafta", "70 kg × 8")]
         for i, (wk, val) in enumerate(rows):
@@ -144,7 +163,14 @@ class Draft01(Draft):
             y = 1275 + i * 72
             appear(d, t, ts, (M, y), wk, F(SANS, 42, 500), GRAY)
             appear(d, t, ts, (M + 260, y), val, F(SANS, 42, 700), MINT if i == 2 else WHITE)
-        rich_line(d, t, 8.3, (M, 1530), [("Daha fazla ağırlık ya da tekrar = ", F(SANS, 40, 500), WHITE),
+        return im, lay
+
+    def progress(self, t, dur):
+        im = shade(self.kb_prog.frame(t / dur), top=0.35, bottom=1.0, overall=0.1)
+        lay = Image.new("RGBA", (W, H))
+        d = ImageDraw.Draw(lay)
+        appear(d, t, 0.2, (M, 1300), "Haftalar içinde:", f_big, WHITE)
+        rich_line(d, t, 2.9, (M, 1430), [("Daha fazla ağırlık ya da tekrar = ", F(SANS, 40, 500), WHITE),
                                           ("doğru yol.", F(SANS, 40, 800), MINT)])
         return im, lay
 
@@ -166,6 +192,7 @@ def cues():
         (32.7 + 0.25, "blip", -18),                          # derleme etiketi
         (36.4 - 1.5, "riser", -17), (36.4, "impact", -12),   # "Kas ağrısı ≠ kas büyümesi"
         (47.6 + 2.8, "blip", -19), (47.6 + 3.6, "blip", -19), (47.6 + 4.4, "blip", -18),
+        (57.0 + 3.4, "impact", -14),                        # "ilerleme."
     ]
     return sd.standard_cues(cuts, S[-1][1], extra)
 

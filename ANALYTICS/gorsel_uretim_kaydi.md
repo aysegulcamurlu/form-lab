@@ -25,6 +25,19 @@ Not: Fiyat tahminleri için ElevenLabs'te boş "flow" düğümleri oluştu; bunl
 
 **Toplam:** 636 kredi (MCP %50 indirimli). ElevenLabs flow: pVOS7jrchqVoEM3V55sn
 
+## #01 ve #03 ek görselleri, çeşitlilik için (16.12.2026)
+
+| Video | Sahne | Model | Kredi | Değerlendirme |
+|---|---|---|---|---|
+| #01 | 4 Merdiven inen sporcu | bytedance-seedream-5-lite | 106 | İyi |
+| #01 | 5 Romanian deadlift | bytedance-seedream-5-lite | 106 | Çok iyi |
+| #01 | 6 Antrenman defteri | bytedance-seedream-5-lite | 106 | İyi |
+| #03 | 4 Tavada yumurta | bytedance-seedream-5-lite | 106 | Çok iyi |
+| #03 | 5 Yoğurt kasesi | bytedance-seedream-5-lite | 106 | İyi |
+| #03 | 6 Avuç porsiyon | bytedance-seedream-5-lite | 106 | İyi |
+
+**Toplam:** 636 kredi (MCP %50 indirimli). Kullanıcı onayı: "Sadece 01 ve 03".
+
 ## Müzik ve ses efektleri
 
 | Tarih | Ne | Model | Adet | Kredi | Not |
