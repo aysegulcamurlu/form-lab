@@ -12,6 +12,19 @@
 
 Not: Fiyat tahminleri için ElevenLabs'te boş "flow" düğümleri oluştu; bunlar kredi harcamaz.
 
+## #01 ve #03 görselleri (16.12.2026)
+
+| Video | Sahne | Model | Kredi | Değerlendirme |
+|---|---|---|---|---|
+| #01 | 1 Kanca: antrenman sonrası ağrıyan sporcu | bytedance-seedream-5-lite | 106 | İyi |
+| #01 | 2 Eksantrik faz: dambılı indirme | bytedance-seedream-5-lite | 106 | Çok iyi |
+| #01 | 3 İlerleme: bara plaka ekleme | bytedance-seedream-5-lite | 106 | Çok iyi |
+| #03 | 1 Protein kaynakları (üstten) | bytedance-seedream-5-lite | 106 | İyi |
+| #03 | 2 Mutfak tartısı | bytedance-seedream-5-lite | 106 | İyi |
+| #03 | 3 Antrenman sonrası öğün | bytedance-seedream-5-lite | 106 | İyi |
+
+**Toplam:** 636 kredi (MCP %50 indirimli). ElevenLabs flow: pVOS7jrchqVoEM3V55sn
+
 ## Müzik ve ses efektleri
 
 | Tarih | Ne | Model | Adet | Kredi | Not |
