@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "ASSETS" / "fonts"
 IMGS = ROOT / "ASSETS" / "footage" / "ai" / "02"
 OUT = ROOT / "RENDER" / "drafts" / "formlabx_02_hafif_agirlik_taslak.mp4"
+VOICE = ROOT / "ASSETS" / "voiceovers" / "6e36254f34966565.mp3"  # Kerem, 80,3 sn
 
 W, H, FPS = 1080, 1920, 30
 M = 90
@@ -193,14 +194,15 @@ class Fascicle:
 
 
 # ---------------------------------------------------------------- sahneler
-SCENES = [  # (başlangıç, bitiş)
-    ("hook", 0.0, 6.0),
-    ("study", 6.0, 13.5),
-    ("data", 13.5, 21.5),
-    ("fiber", 21.5, 30.5),
-    ("strength", 30.5, 36.0),
-    ("apply", 36.0, 44.5),
-    ("outro", 44.5, 49.0),
+# Sahne sınırları seslendirmedeki cümle başlangıçlarına göre (sessizlik analizi)
+SCENES = [  # (ad, başlangıç, bitiş)
+    ("hook", 0.0, 8.3),
+    ("study", 8.3, 16.1),
+    ("data", 16.1, 36.8),
+    ("fiber", 36.8, 53.7),
+    ("strength", 53.7, 63.6),
+    ("apply", 63.6, 76.5),
+    ("outro", 76.5, 81.5),
 ]
 DURATION = SCENES[-1][2]
 XF = 0.6  # geçiş süresi
@@ -210,7 +212,7 @@ class Draft:
     def __init__(self):
         self.kb_hook = KenBurns(IMGS / "1_kanca_dambil.png", 1.0, 1.12, (0.55, 0.62), (0.48, 0.58))
         self.kb_study = KenBurns(IMGS / "2_calisma_squat.png", 1.05, 1.18, (0.5, 0.45), (0.5, 0.40))
-        self.kb_str = KenBurns(IMGS / "2_calisma_squat.png", 1.55, 1.75, (0.5, 0.30), (0.42, 0.30))
+        self.kb_str = KenBurns(IMGS / "2_calisma_squat.png", 1.45, 1.7, (0.5, 0.32), (0.44, 0.30))
         self.kb_apply = KenBurns(IMGS / "4_evde_antrenman.png", 1.08, 1.2, (0.6, 0.48), (0.66, 0.44))
         self.bg = graphite_bg()
         self.fas = Fascicle()
@@ -220,26 +222,25 @@ class Draft:
 
     # her sahne: (t_local, süre) -> RGB görüntü
     def hook(self, t, dur):
-        im = shade(self.kb_hook.frame(t / dur), top=0.85, bottom=0.2)
+        im = shade(self.kb_hook.frame(t / dur), top=1.0, bottom=0.2, overall=0.08)
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
         d.rectangle([M, 420, M + 90 * ease((t - 0.3) / 0.8), 422], fill=MINT + (255,))
         appear(d, t, 0.4, (M, 455), "Hafif ağırlıkla", f_hook, WHITE)
         rich_line(d, t, 0.7, (M, 590), [("kas ", f_hook, WHITE), ("yapılmaz", f_hook_i, MINT),
                                          (" mı?", f_hook, WHITE)])
-        appear(d, t, 2.0, (M, 770), "Spor salonunun en eski inançlarından biri.", f_body, GRAY)
+        appear(d, t, 2.3, (M, 770), "Spor salonunun en eski inançlarından biri.", f_body, GRAY)
+        appear(d, t, 5.7, (M, 830), "Ama araştırmalar başka bir şey söylüyor.", f_body, WHITE)
         return im, lay
 
     def study(self, t, dur):
         im = shade(self.kb_study.frame(t / dur), top=0.9, bottom=0.55)
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
-        appear(d, t, 0.3, (M, 330), "ÇALIŞMA · MORTON VE ARK., 2016", f_lab_b, MINT)
-        appear(d, t, 0.7, (M, 390), "49 antrenmanlı erkek.", f_big, WHITE)
-        appear(d, t, 1.4, (M, 495), "12 hafta.", f_big, WHITE)
-        rich_line(d, t, 2.1, (M, 600), [("İki ", f_big, WHITE), ("grup.", f_big_i, MINT)])
-        appear(d, t, 3.4, (M, 1450), "Her set, bir tekrar daha", f_body, GRAY)
-        appear(d, t, 3.6, (M, 1510), "yapılamayacak noktaya kadar.", f_body, GRAY)
+        appear(d, t, 0.2, (M, 330), "ÇALIŞMA · MORTON VE ARK., 2016", f_lab_b, MINT)
+        appear(d, t, 1.6, (M, 390), "49 antrenmanlı erkek.", f_big, WHITE)
+        appear(d, t, 4.0, (M, 495), "12 hafta.", f_big, WHITE)
+        rich_line(d, t, 5.6, (M, 600), [("İki ", f_big, WHITE), ("grup.", f_big_i, MINT)])
         return im, lay
 
     def data(self, t, dur):
@@ -251,10 +252,11 @@ class Draft:
         x0, base_y, top = M, 1180, 760
         for i, (lab, num, v, col) in enumerate(cols):
             cx = x0 + i * 470
-            appear(d, t, 0.5 + i * 0.3, (cx, 400), lab, f_lab_b, col)
-            appear(d, t, 0.7 + i * 0.3, (cx, 450), num, f_num, WHITE)
-            appear(d, t, 1.0 + i * 0.3, (cx, 610), "en fazla kaldırılanın", F(SANS, 32, 500), GRAY)
-            p = ease((t - 1.8 - i * 0.25) / 1.4)
+            ts = 0.4 if i == 0 else 6.2  # "Bir grup..." / "Diğer grup..."
+            appear(d, t, ts, (cx, 400), lab, f_lab_b, col)
+            appear(d, t, ts + 0.2, (cx, 450), num, f_num, WHITE)
+            appear(d, t, ts + 0.5, (cx, 610), "en fazla kaldırılanın", F(SANS, 32, 500), GRAY)
+            p = ease((t - 15.7 - i * 0.25) / 1.4)
             h = (base_y - top) * v * p
             d.rectangle([cx, base_y - h, cx + 300, base_y], fill=col + (235,))
             if p > 0.95:  # hata çubuğu
@@ -263,51 +265,62 @@ class Draft:
                     d.line([(cx + 130, yy), (cx + 170, yy)], fill=WHITE + (230,), width=3)
                 d.line([(cx + 150, ey - 34), (cx + 150, ey + 34)], fill=WHITE + (230,), width=3)
         d.line([(M - 10, base_y), (W - M, base_y)], fill=GRAY + (200,), width=2)
-        rich_line(d, t, 4.0, (M, 1260), [("Sonuç: ", f_big, WHITE)])
-        rich_line(d, t, 4.4, (M, 1365), [("kas büyümesi ", f_big_i, MINT), ("benzer.", f_big_i, MINT)])
+        if t < 15.4:  # "İki grup da her seti..."
+            a = clamp((15.4 - t) / 0.4)
+            appear(d, t, 10.4, (M, 1260), "Her set, bir tekrar daha", f_mid, WHITE, alpha=a)
+            appear(d, t, 10.7, (M, 1345), "yapılamayacak noktaya kadar.", f_mid, WHITE, alpha=a)
+        rich_line(d, t, 15.7, (M, 1260), [("Sonuç: ", f_big, WHITE)])
+        rich_line(d, t, 17.1, (M, 1365), [("kas büyümesi ", f_big_i, MINT), ("benzer.", f_big_i, MINT)])
         return im, lay
 
     def fiber(self, t, dur):
         im = self.bg.copy()
-        frac = ease_io((t - 1.2) / (dur - 2.8))
-        fas = self.fas.render(frac if t > 1.2 else -1, ease(t / 0.8))
+        r0, r1 = 3.6, 16.0  # "Set ilerledikçe..." -> sahne sonu
+        frac = ease_io((t - r0) / (r1 - r0))
+        fas = self.fas.render(frac if t > r0 else -1, ease(t / 0.8))
         s = Fascicle.S
         im.paste(fas, ((W - s) // 2, 470), fas)
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
         appear(d, t, 0.2, (M, 260), "KAS DEMETİ KESİTİ · TEMSİLİ ŞEMA", f_lab, GRAY)
-        appear(d, t, 0.5, (M, 320), "Peki bu nasıl oluyor?", f_mid, WHITE)
-        reps = int(1 + 14 * clamp((t - 1.2) / (dur - 2.8)))
-        if t > 1.0:
+        appear(d, t, 0.3, (M, 320), "Peki bu nasıl oluyor?", f_mid, WHITE)
+        reps = int(1 + 14 * clamp((t - r0) / (r1 - r0)))
+        if t > r0 - 0.3:
             d.text((M, 1330), f"TEKRAR {reps:02d}/15", font=f_lab_b, fill=MINT + (255,))
             bw = W - 2 * M
             d.rectangle([M, 1380, M + bw, 1384], fill=DIM + (255,))
-            d.rectangle([M, 1380, M + bw * clamp((t - 1.2) / (dur - 2.8)), 1384], fill=MINT + (255,))
-        appear(d, t, 2.0, (M, 1430), "Set ilerledikçe kas yorulur", f_mid, WHITE)
-        rich_line(d, t, 2.6, (M, 1515), [("ve ", f_mid, WHITE), ("daha fazla lif", f_mid_i, MINT),
-                                          (" devreye girer.", f_mid, WHITE)])
-        appear(d, t, 4.5, (M, 1620), "Bu, olası açıklamalardan biri.", F(SANS, 34, 500), DIM)
+            d.rectangle([M, 1380, M + bw * clamp((t - r0) / (r1 - r0)), 1384], fill=MINT + (255,))
+        a1 = clamp((10.0 - t) / 0.4)
+        appear(d, t, 3.6, (M, 1430), "Set ilerledikçe kas yorulur", f_mid, WHITE, alpha=a1)
+        rich_line(d, t, 5.5, (M, 1515), [("ve ", f_mid, WHITE), ("daha fazla lif", f_mid_i, MINT),
+                                          (" devreye girer.", f_mid, WHITE)], alpha=a1)
+        appear(d, t, 10.1, (M, 1430), "Hafif yükte de, tükenişe yakın", f_mid, WHITE)
+        rich_line(d, t, 12.0, (M, 1515), [("set = ", f_mid, WHITE), ("güçlü bir sinyal.", f_mid_i, MINT)])
+        appear(d, t, 2.1, (M, 1620), "Bu, olası açıklamalardan biri.", F(SANS, 34, 500), DIM)
         return im, lay
 
     def strength(self, t, dur):
-        im = shade(self.kb_str.frame(t / dur), top=0.9, overall=0.15)
+        im = shade(self.kb_str.frame(t / dur), top=0.9, bottom=0.95, overall=0.12)
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
         appear(d, t, 0.3, (M, 360), "Ama bir fark var.", f_big, WHITE)
-        rich_line(d, t, 1.2, (M, 480), [("Maksimum kuvvette", f_big_i, MINT)])
-        appear(d, t, 1.6, (M, 585), "ağır yük hâlâ önde.", f_big, WHITE)
-        appear(d, t, 2.8, (M, 730), "SCHOENFELD VE ARK., 2017 · META-ANALİZ", f_lab, GRAY)
+        rich_line(d, t, 2.2, (M, 480), [("Maksimum kuvvette", f_big_i, MINT)])
+        appear(d, t, 3.2, (M, 585), "ağır yük hâlâ önde.", f_big, WHITE)
+        appear(d, t, 4.0, (M, 730), "SCHOENFELD VE ARK., 2017 · META-ANALİZ", f_lab, GRAY)
+        appear(d, t, 6.0, (M, 1480), "Hedefin daha ağır kaldırmaksa,", f_body, WHITE)
+        appear(d, t, 7.4, (M, 1540), "ağır setleri bırakma.", F(SANS, 44, 700), WHITE)
         return im, lay
 
     def apply(self, t, dur):
-        im = shade(self.kb_apply.frame(t / dur), top=0.2, bottom=0.95)
+        im = shade(self.kb_apply.frame(t / dur), top=0.2, bottom=1.0, overall=0.05)
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
-        appear(d, t, 0.3, (M, 1060), "PEKİ SEN NE YAPMALISIN?", f_lab_b, MINT)
-        appear(d, t, 0.8, (M, 1110), "Hafif ağırlık", f_big, WHITE)
-        rich_line(d, t, 1.3, (M, 1215), [("bir mazeret değil, ", f_big, WHITE), ("bir araç.", f_big_i, MINT)])
-        appear(d, t, 3.2, (M, 1400), "Tek şart:", f_body, GRAY)
-        appear(d, t, 3.5, (M, 1460), "setleri tükenişe yakın bitir.", F(SANS, 52, 700), WHITE)
+        appear(d, t, 0.3, (M, 1030), "PEKİ SEN NE YAPMALISIN?", f_lab_b, MINT)
+        appear(d, t, 2.3, (M, 1085), "Eklemlerin hassassa ya da evdeysen:", f_body, GRAY)
+        appear(d, t, 4.6, (M, 1165), "Hafif ağırlık", f_big, WHITE)
+        rich_line(d, t, 5.6, (M, 1270), [("bir mazeret değil, ", f_big, WHITE), ("bir araç.", f_big_i, MINT)])
+        appear(d, t, 9.0, (M, 1440), "Tek şart:", f_body, GRAY)
+        appear(d, t, 10.3, (M, 1500), "setleri tükenişe yakın bitir.", F(SANS, 52, 700), WHITE)
         return im, lay
 
     def outro(self, t, dur):
@@ -323,7 +336,7 @@ class Draft:
         s = "Bilimin ışığında geliş."
         fs = F(SERIF_I, 64)
         d.text(((W - d.textlength(s, font=fs)) / 2, 1000), s, font=fs,
-               fill=GRAY + (int(255 * ease((t - 0.8) / 0.8)),))
+               fill=GRAY + (int(255 * ease((t - 2.1) / 0.8)),))
         src = "Morton ve ark. 2016 · Schoenfeld ve ark. 2017"
         fsrc = F(SANS, 28, 500)
         d.text(((W - d.textlength(src, font=fsrc)) / 2, 1560), src, font=fsrc,
@@ -369,9 +382,10 @@ def main():
     dr = Draft()
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-           "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(OUT)]
+           "-i", str(VOICE), "-af", "apad,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
+           "-t", str(DURATION),
+           "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(OUT)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(int(DURATION * FPS)):
         proc.stdin.write(dr.frame(i / FPS).tobytes())
