@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance
 
-from src.logo_options import (F, BLACK, MONO, WHITE, GRAY, MINT, graphite, render_mark,
+from src.logo_options import (F, BLACK, MONO, WHITE, GRAY, MINT, GRAPHITE, graphite, render_mark,
                               profile, lockup, wordmark)
 from src.brand_identity import youtube_mockup
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "INDIR/logo_final"
-PHOTO = ROOT / "ASSETS/footage/ai/02/2_calisma_squat.png"
+PHOTO = ROOT / "ASSETS/footage/ai/01/3_plaka.png"
 
 
 def spaced(d, x, y, text, fnt, fill, sp):
@@ -27,19 +27,25 @@ def banner():
     """2560x1440. Telefonda görünen alan: x 507–2053, y 508–931."""
     W, H = 2560, 1440
     im = graphite(W, H, 0.30, 0.5, 1.1)
-    # sağ: squat fotoğrafı, sola doğru grafite kaybolur
-    px0, pw = 1300, 1260
+    # sağ: plakalı halter (insan yok); ayna çevrilir, bar logoya doğru uzanır
+    px0, pw = 1000, 1560
     ph = Image.open(PHOTO).convert("RGB")
-    sc = pw / ph.width
-    ph = ph.resize((pw, int(ph.height * sc)), Image.LANCZOS)
-    top = int(0.38 * ph.height) - 610          # halter ~ y 610'da dursun
-    ph = ph.crop((0, top, pw, top + H))
-    ph = ImageEnhance.Brightness(ph).enhance(0.92)
+    ph = ph.crop((0, int(ph.height * 0.465), ph.width, int(ph.height * 0.685)))
+    ph = ph.transpose(Image.FLIP_LEFT_RIGHT)
+    ph = ph.resize((pw, int(ph.height * pw / ph.width)), Image.LANCZOS)
+    ph = ImageEnhance.Brightness(ph).enhance(1.3)
+    ph_h = ph.height
+    canvas = Image.new("RGB", (pw, H), GRAPHITE)
+    y0 = 720 - ph.height // 2 + 20
+    canvas.paste(ph, (0, y0))
+    ph = canvas
     a = np.ones((H, pw), np.float32)
     xs = np.arange(pw)[None, :]
-    a *= np.clip((xs - 110) / 420, 0, 1) ** 1.5                 # soldan yumuşak geçiş
+    a *= np.clip((xs - 420) / 420, 0, 1) ** 1.3                  # soldan yumuşak geçiş
     ys = np.arange(H)[:, None]
-    a *= np.clip(1 - np.abs(ys - 720) / 760, 0, 1) ** 0.6      # üst/alt kararır
+    hh = ph_h
+    fe = 150
+    a *= np.clip((ys - y0) / fe, 0, 1) * np.clip((y0 + hh - ys) / fe, 0, 1)
     phr = ph.convert("RGBA")
     phr.putalpha(Image.fromarray((a * 255).astype(np.uint8)))
     im.alpha_composite(phr, (px0, 0))

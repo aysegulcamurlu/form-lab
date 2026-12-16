@@ -11,4 +11,4 @@
 | `logo_yatay_seffaf.png` | Şeffaf zeminli yatay logo |
 
 Bu klasör, `logo_banner` ve `hesap_kiti` içindeki eski profil fotoğrafı, banner ve filigranın yerini alır.
-Banner'daki fotoğraf yapay zekâ ile üretildi.
+Banner'daki plakalı halter fotoğrafı yapay zekâ ile üretildi (insan yok).
