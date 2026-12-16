@@ -220,8 +220,8 @@ def mix_02():
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         fc = (
             f"[1:a]{vtrim}aresample=44100,apad,asplit=2[v][vsc];"
-            # Müzik: -14 dB taban, konuşma sırasında hafifçe (~3 dB) kısılır, sonda yavaşça söner
-            f"[3:a]aresample=44100,volume=-14dB,afade=t=out:st={DURATION - 4}:d=4[m];"
+            # Müzik: -16 dB taban, konuşma sırasında hafifçe (~3 dB) kısılır, sonda yavaşça söner
+            f"[3:a]aresample=44100,volume=-16dB,afade=t=out:st={DURATION - 4}:d=4[m];"
             "[m][vsc]sidechaincompress=threshold=0.06:ratio=2.5:attack=40:release=600[md];"
             "[v][2:a][md]amix=inputs=3:normalize=0:duration=first,"
             "loudnorm=I=-14:TP=-1.5:LRA=11[a]"
