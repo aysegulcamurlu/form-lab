@@ -26,3 +26,4 @@ Antrenman bilimi · Beslenme ve supplementler · Fitness mitleri
   Üretime geçmeden önce yeni görsel yön ve yazı tipi seçilecek.
 - 16 Ara 2026: Seslendirmede marka "Form Lab Ekis" değil **"Form Lab"** diye okunacak.
   Türkçe slogan ("Bilimin ışığında geliş.") kaldırıldı; videolarda ve seslendirmede kullanılmaz.
+- 16 Ara 2026: Videolarda bölüm/video numarası gösterilmez; üst köşede yalnızca konu yazar (örn. "HİPERTROFİ").

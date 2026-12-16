@@ -247,7 +247,7 @@ class Draft:
         im = self.bg.copy()
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
-        appear(d, t, 0.2, (M, 300), "FIG. 02 — KAS BÜYÜMESİ (TEMSİLİ)", f_lab, GRAY)
+        appear(d, t, 0.2, (M, 300), "KAS BÜYÜMESİ (TEMSİLİ)", f_lab, GRAY)
         cols = [("HAFİF YÜK", "%30–50", 0.70, MINT), ("AĞIR YÜK", "%75–90", 0.72, (205, 210, 214))]
         x0, base_y, top = M, 1180, 760
         for i, (lab, num, v, col) in enumerate(cols):
@@ -363,7 +363,7 @@ class Draft:
         d = ImageDraw.Draw(lay)
         if t < SCENES[-1][1]:
             spaced(d, (M, 170), "FORM LABX", f_head, WHITE + (235,), 7)
-            tag = "02 — HİPERTROFİ"
+            tag = "HİPERTROFİ"
             ft = F(SANS, 26, 600)
             spaced(d, (W - M - spaced_w(d, tag, ft, 4), 172), tag, ft, GRAY + (235,), 4)
         d.rectangle([0, 0, W * clamp(t / DURATION), 5], fill=MINT + (210,))
