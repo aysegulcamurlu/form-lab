@@ -114,7 +114,6 @@ def yt_banner():
     spaced(d, cx, 740, "FORM LABX", F(SERIF, 190), WHITE, 26)
     d.line((cx - 70, 790, cx + 70, 790), fill=MINT, width=4)
     spaced(d, cx, 862, "THE SCIENCE OF PERFORMANCE", F(MONO, 34, 500), GRAY, 9)
-    spaced(d, cx, 918, "PZT · ÇAR · CUM  —  YENİ VİDEO", F(MONO, 26, 700), MINT, 7)
     return im.convert("RGB")
 
 

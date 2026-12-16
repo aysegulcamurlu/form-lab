@@ -197,10 +197,8 @@ def banner():
     # --- yazı bloğu (sol, telefonda görünen alanın içinde)
     d = ImageDraw.Draw(im)
     x = 560
-    wordmark(d, x, 712, 104)
-    spaced(d, x + 4, 790, "THE SCIENCE OF PERFORMANCE", F(MONO, 28, 500), GRAY, 8)
-    w1 = spaced(d, x + 4, 846, "PZT · ÇAR · CUM", F(MONO, 24, 700), MINT, 7)
-    spaced(d, x + 4 + w1 + 30, 846, "YENİ VİDEO", F(MONO, 24, 500), DIM, 7)
+    wordmark(d, x, 738, 104)
+    spaced(d, x + 4, 820, "THE SCIENCE OF PERFORMANCE", F(MONO, 28, 500), GRAY, 8)
     return im.convert("RGB")
 
 

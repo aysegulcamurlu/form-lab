@@ -41,7 +41,7 @@ FORM LABX | Fitness Bilimi
 **Biyografi (80 karakter sınırı):**
 ```
 Fitness mitlerini bilimle test ediyoruz 🔬
-Kaynaklı içerik · Pzt Çar Cum
+Her videoda bilimsel kaynak
 ```
 
 **Ayarlar:**
@@ -63,7 +63,6 @@ FORM LABX | Fitness Bilimi
 ```
 🔬 Kas gelişimi, antrenman ve beslenme: bilimsel kaynaklarla
 📚 Her videonun kaynağı açıklamada
-📅 Pzt · Çar · Cum yeni video
 ```
 
 **Ayarlar:**
@@ -96,8 +95,6 @@ FORM LABX
 FORM LABX, fitness dünyasındaki iddiaları bilimsel araştırmalarla test eden Türkçe bir kanal.
 
 Kas gelişimi, antrenman bilimi, biyomekanik, beslenme ve fitness mitleri hakkında kısa ve net videolar. Her videoda kullanılan bilimsel kaynak, video açıklamasında yer alır.
-
-Pazartesi, çarşamba ve cuma yeni video.
 
 Bu kanaldaki içerikler bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Sağlık durumunla ilgili kararlar için bir uzmana danış.
 ```
