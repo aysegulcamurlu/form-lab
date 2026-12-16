@@ -7,10 +7,10 @@
 **Paylaşım saati (başlangıç önerisi):** 19:00–21:00 (TSİ). İlk 2 haftanın verisine göre güncellenecek.
 
 ## Bütçe kontrolü
-Aylık bütçe **15.000 karakter** (16 Ara 2026'da 8.000'den yükseltildi) · %70'te (10.500) uyarı · %90'da (13.500) durdurma.
-12 video × ~1.070 karakter ≈ **12.800 karakter** ve 16 Aralık'taki 124 karakterlik test. Düzeltme payı yaklaşık **575 karakter**,
-yani yarım video kadar. Bu yüzden senaryolar onaylanmadan seslendirme yapılmayacak; ses ayarı denemeleri kısa metinlerle yapılacak.
-> İlk testte 124 karakter yaklaşık 25 ElevenLabs kredisi tuttu. Bu orana göre ay boyunca yaklaşık 2.600–3.000 kredi harcanır.
+Aylık bütçe **25.000 karakter** (16 Ara 2026'da önce 15.000'e, sonra 25.000'e yükseltildi) · %70'te (17.500) uyarı · %90'da (22.500) durdurma.
+12 video × ~1.070 karakter ≈ **12.800 karakter** ve 124 karakterlik test. Düzeltme ve ses denemeleri için yaklaşık **9.500 karakterlik** pay var
+(yaklaşık 9 videoluk yeniden seslendirme).
+> İlk testte 124 karakter yaklaşık 25 ElevenLabs kredisi tuttu. Bu orana göre 25.000 karakterin tamamı yaklaşık 5.000 kredi eder.
 
 ## Takvim
 

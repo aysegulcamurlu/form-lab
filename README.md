@@ -22,7 +22,7 @@ Video üretim hattı (altyazı, render) henüz geliştirilmedi.
 | `python3 -m unittest discover -s tests -t .` | Testler (API çağırmaz) | Ücretsiz |
 
 ## Kredi tasarruf kuralları
-- Aylık FORM LABX hedefi: 15.000 karakter · %70'te (10.500) uyarı · %90'da (13.500) üretim durur.
+- Aylık FORM LABX hedefi: 25.000 karakter · %70'te (17.500) uyarı · %90'da (22.500) üretim durur.
   Bütçe `src/voiceover/voice_settings.json` dosyasından değiştirilebilir.
 - Senaryoda "FORM LABX" yazılır; seslendirmede otomatik olarak "Form Lab Ekis" okunur
   (`voice_settings.json` > `pronunciations`).
