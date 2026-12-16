@@ -21,3 +21,7 @@ Antrenman bilimi · Beslenme ve supplementler · Fitness mitleri
 - Yüz gösterilmez; dil Türkçe.
 - Her bilimsel iddia RESEARCH/sources içinde kaynağa bağlanır.
 - Onay olmadan yayın yapılmaz.
+
+## Geri bildirim kaydı
+- 16 Ara 2026: İlk örnek videonun (Mit #01) görsel stili ve yazı tipleri (Inter) beğenilmedi.
+  Üretime geçmeden önce yeni görsel yön ve yazı tipi seçilecek.
