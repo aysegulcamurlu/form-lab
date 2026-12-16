@@ -209,16 +209,27 @@ XF = 0.6  # geçiş süresi
 
 
 class Draft:
+    SCENES = SCENES
+    TAG = "HİPERTROFİ"
+    SOURCES = "Morton ve ark. 2016 · Schoenfeld ve ark. 2017"
+
+    def common_init(self):
+        self.bg = graphite_bg()
+        rng = np.random.default_rng(11)
+        self.grains = [Image.fromarray(np.clip(rng.normal(128, 9, (H // 2, W // 2)), 0, 255)
+                                       .astype(np.uint8)).resize((W, H)) for _ in range(6)]
+
+    @property
+    def duration(self):
+        return self.SCENES[-1][2]
+
     def __init__(self):
+        self.common_init()
         self.kb_hook = KenBurns(IMGS / "1_kanca_dambil.png", 1.0, 1.12, (0.55, 0.62), (0.48, 0.58))
         self.kb_study = KenBurns(IMGS / "2_calisma_squat.png", 1.05, 1.18, (0.5, 0.45), (0.5, 0.40))
         self.kb_str = KenBurns(IMGS / "2_calisma_squat.png", 1.45, 1.7, (0.5, 0.32), (0.44, 0.30))
         self.kb_apply = KenBurns(IMGS / "4_evde_antrenman.png", 1.08, 1.2, (0.6, 0.48), (0.66, 0.44))
-        self.bg = graphite_bg()
         self.fas = Fascicle()
-        rng = np.random.default_rng(11)
-        self.grains = [Image.fromarray(np.clip(rng.normal(128, 9, (H // 2, W // 2)), 0, 255)
-                                       .astype(np.uint8)).resize((W, H)) for _ in range(6)]
 
     # her sahne: (t_local, süre) -> RGB görüntü
     def hook(self, t, dur):
@@ -333,7 +344,7 @@ class Draft:
         spaced(d, ((W - lw) / 2, 760 + (1 - p) * 30), logo, fl, WHITE + (int(255 * p),), sp)
         lwid = 120 * ease((t - 0.5) / 0.8)
         d.rectangle([W / 2 - lwid / 2, 965, W / 2 + lwid / 2, 967], fill=MINT + (255,))
-        src = "Morton ve ark. 2016 · Schoenfeld ve ark. 2017"
+        src = self.SOURCES
         fsrc = F(SANS, 28, 500)
         d.text(((W - d.textlength(src, font=fsrc)) / 2, 1560), src, font=fsrc,
                fill=DIM + (int(255 * ease((t - 1.2) / 0.8)),))
@@ -348,47 +359,53 @@ class Draft:
 
     def frame(self, t):
         cur = None
-        for i, (name, a, b) in enumerate(SCENES):
-            if a <= t < b or (i == len(SCENES) - 1 and t >= a):
+        S = self.SCENES
+        for i, (name, a, b) in enumerate(S):
+            if a <= t < b or (i == len(S) - 1 and t >= a):
                 cur = i
                 break
-        name, a, b = SCENES[cur]
+        name, a, b = S[cur]
         img = self.scene_img(name, t - a, b - a)
         if cur > 0 and t - a < XF:  # önceki sahneden çapraz geçiş
-            pn, pa, pb = SCENES[cur - 1]
+            pn, pa, pb = S[cur - 1]
             prev = self.scene_img(pn, t - pa, pb - pa)
             img = Image.blend(prev, img, ease_io((t - a) / XF))
         # kalıcı üst bilgi + ilerleme çubuğu + film greni
         lay = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(lay)
-        if t < SCENES[-1][1]:
+        if t < S[-1][1]:
             spaced(d, (M, 170), "FORM LABX", f_head, WHITE + (235,), 7)
-            tag = "HİPERTROFİ"
+            tag = self.TAG
             ft = F(SANS, 26, 600)
             spaced(d, (W - M - spaced_w(d, tag, ft, 4), 172), tag, ft, GRAY + (235,), 4)
-        d.rectangle([0, 0, W * clamp(t / DURATION), 5], fill=MINT + (210,))
+        d.rectangle([0, 0, W * clamp(t / self.duration), 5], fill=MINT + (210,))
         out = img.convert("RGBA")
         out.alpha_composite(lay)
         g = self.grains[int(t * FPS) % len(self.grains)]
         return Image.blend(out.convert("RGB"), Image.merge("RGB", (g, g, g)), 0.045)
 
 
-def main():
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    dr = Draft()
+def render(dr, out, voice):
+    """Kareleri üretip seslendirmeyle birlikte MP4'e yazar."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    dur = dr.duration
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", str(VOICE), "-af", "apad,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
-           "-t", str(DURATION),
+           "-i", str(voice), "-af", "apad,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
+           "-t", str(dur),
            "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(OUT)]
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(int(DURATION * FPS)):
+    for i in range(int(dur * FPS)):
         proc.stdin.write(dr.frame(i / FPS).tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
         raise SystemExit("FFmpeg hata verdi.")
-    print(f"Hazır: {OUT.relative_to(ROOT)}")
+    print(f"Hazır: {out.relative_to(ROOT)}")
+
+
+def main():
+    render(Draft(), OUT, VOICE)
 
 
 if __name__ == "__main__":

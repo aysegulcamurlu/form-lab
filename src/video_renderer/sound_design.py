@@ -201,27 +201,22 @@ def find_music():
     return None
 
 
-def mix_02():
-    from src.video_renderer.draft_02 import DURATION, OUT, VOICE
-
-    # Eski seslendirmenin sonundaki "Form Lab Ekis. Bilimin ışığında geliş." kısmı
-    # kesilir (76,7 sn'den itibaren). Yeni seslendirmelerde metin zaten "FORM LABX." ile biter.
-    voice_end = 76.65
-    vtrim = f"atrim=end={voice_end},afade=t=out:st={voice_end - 0.05}:d=0.05,"
-
+def mix(video: Path, voice: Path, duration: float, cues, out: Path, voice_end=None):
+    """Seslendirme + efekt izi + imza müziği (konuşmada hafif kısılır) -> out."""
+    vtrim = (f"atrim=end={voice_end},afade=t=out:st={voice_end - 0.05}:d=0.05,"
+             if voice_end else "")
     lib = build_library()
-    sfx_path = ROOT / "RENDER" / "drafts" / "formlabx_02_sfx.wav"
-    write_wav(sfx_path, render_sfx_track(lib, cue_list_02(), DURATION))
+    sfx_path = ROOT / "RENDER" / "drafts" / f"{out.stem}_sfx.wav"
+    write_wav(sfx_path, render_sfx_track(lib, cues, duration))
 
     music = find_music()
-    out = OUT.with_name(OUT.stem + "_sesli.mp4")
-    inputs = ["-i", str(OUT), "-i", str(VOICE), "-i", str(sfx_path)]
+    inputs = ["-i", str(video), "-i", str(voice), "-i", str(sfx_path)]
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(music)]
         fc = (
             f"[1:a]{vtrim}aresample=44100,apad,asplit=2[v][vsc];"
             # Müzik: -16 dB taban, konuşma sırasında hafifçe (~3 dB) kısılır, sonda yavaşça söner
-            f"[3:a]aresample=44100,volume=-16dB,afade=t=out:st={DURATION - 4}:d=4[m];"
+            f"[3:a]aresample=44100,volume=-16dB,afade=t=out:st={duration - 4}:d=4[m];"
             "[m][vsc]sidechaincompress=threshold=0.06:ratio=2.5:attack=40:release=600[md];"
             "[v][2:a][md]amix=inputs=3:normalize=0:duration=first,"
             "loudnorm=I=-14:TP=-1.5:LRA=11[a]"
@@ -231,12 +226,42 @@ def mix_02():
               "[v][2:a]amix=inputs=2:normalize=0:duration=first,"
               "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc,
-           "-map", "0:v", "-map", "[a]", "-t", str(DURATION), "-c:v", "copy",
+           "-map", "0:v", "-map", "[a]", "-t", str(duration), "-c:v", "copy",
            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
-    print(f"Efektler: {SFX_DIR.relative_to(ROOT)}/ ({len(lib)} adet)")
     print(f"Müzik: {music.relative_to(ROOT) if music else 'YOK (yalnızca ses + efekt)'}")
     print(f"Hazır: {out.relative_to(ROOT)}")
+    return out
+
+
+def compact(src: Path, dst: Path, vbitrate="520k"):
+    """Paylaşım/indirme için ~7 MB'lık 1080p kopya (iki geçişli H.264)."""
+    log = ROOT / "RENDER" / "drafts" / f".{dst.stem}_pass"
+    base = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-c:v", "libx264", "-preset", "slow",
+            "-b:v", vbitrate, "-passlogfile", str(log)]
+    subprocess.run(base + ["-pass", "1", "-an", "-f", "null", "-"], check=True)
+    subprocess.run(base + ["-pass", "2", "-c:a", "aac", "-b:a", "128k",
+                           "-movflags", "+faststart", str(dst)], check=True)
+    for f in log.parent.glob(log.name + "*"):
+        f.unlink()
+    print(f"Paylaşım kopyası: {dst.relative_to(ROOT)}")
+    return dst
+
+
+def standard_cues(cuts, end_logo, extra=()):
+    """Açılış vuruşu + her sahne geçişinde whoosh + logo kapanışı + özel efektler."""
+    cues = [(0.0, "impact", -10)]
+    cues += [(c - 0.6 * 1.2, "whoosh", -14) for c in cuts]
+    cues += [(end_logo - 0.6 * 1.2, "whoosh", -14), (end_logo + 0.3, "logo", -9)]
+    return cues + list(extra)
+
+
+def mix_02():
+    from src.video_renderer.draft_02 import DURATION, OUT, VOICE
+
+    # Eski seslendirmenin sonundaki "Form Lab Ekis. Bilimin ışığında geliş." kısmı
+    # kesilir (76,7 sn'den itibaren). Yeni seslendirmelerde metin zaten "FORM LABX." ile biter.
+    mix(OUT, VOICE, DURATION, cue_list_02(), OUT.with_name(OUT.stem + "_sesli.mp4"), voice_end=76.65)
 
 
 if __name__ == "__main__":
