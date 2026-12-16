@@ -11,6 +11,8 @@ venv/
 
 # Büyük medya dosyaları (git yerine bulut depolama önerilir)
 ASSETS/voiceovers/*.mp3
+ASSETS/music/*.mp3
+ASSETS/music/*.wav
 ASSETS/footage/*
 !ASSETS/footage/.gitkeep
 RENDER/drafts/*

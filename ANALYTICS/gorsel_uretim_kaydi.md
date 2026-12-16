@@ -11,3 +11,10 @@
 (büyük dosyalar olduğu için GitHub'a gönderilmiyor).
 
 Not: Fiyat tahminleri için ElevenLabs'te boş "flow" düğümleri oluştu; bunlar kredi harcamaz.
+
+## Müzik ve ses efektleri
+
+| Tarih | Ne | Model | Adet | Kredi | Not |
+|---|---|---|---|---|---|
+| 16.12.2026 | FORM LABX imza müziği, 90 sn, sözsüz (ASSETS/music/formlabx_imza.mp3) | eleven_music_v2_5 | 1 | 675 | Tahmin ~1.025 idi; gerçek fiyat %50 MCP indirimiyle 675. Tüm videolarda tekrar kullanılacak. ElevenLabs flow: xTVhElAZOXKVg7e2xtPw |
+| 16.12.2026 | 6 ses efekti (whoosh, riser, impact, tick, blip, logo) | Kodla sentez (sound_design.py) | 6 | 0 | API kullanılmadı |
