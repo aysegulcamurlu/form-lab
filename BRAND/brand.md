@@ -27,3 +27,4 @@ Antrenman bilimi · Beslenme ve supplementler · Fitness mitleri
 - 16 Ara 2026: Seslendirmede marka "Form Lab Ekis" değil **"Form Lab"** diye okunacak.
   Türkçe slogan ("Bilimin ışığında geliş.") kaldırıldı; videolarda ve seslendirmede kullanılmaz.
 - 16 Ara 2026: Videolarda bölüm/video numarası gösterilmez; üst köşede yalnızca konu yazar (örn. "HİPERTROFİ").
+- 18 Ara 2026: Kerem sesi beğenilmedi. Yeni ses: **Emin Efendi** (ElevenLabs, voice_id DsbR47WNEv8o9x37ib9X).

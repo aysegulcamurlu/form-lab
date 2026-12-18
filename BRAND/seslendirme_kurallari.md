@@ -1,6 +1,6 @@
 # FORM LABX — İnsan gibi seslendirme için yazım kuralları
 
-Amaç: Kerem'in sesi robot gibi değil, konuyu bilen ve karşısındakine anlatan bir insan gibi okusun.
+Amaç: Seslendirme (Emin Efendi, DsbR47WNEv8o9x37ib9X) robot gibi değil, konuyu bilen ve karşısındakine anlatan bir insan gibi okusun.
 
 ## 1. Kulak için yaz, göz için değil
 - Kısa cümleler: 8–14 kelime. Uzun cümleyi ikiye böl.
