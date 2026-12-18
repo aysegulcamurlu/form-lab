@@ -17,7 +17,7 @@ from src.video_renderer.draft_02 import (
 )
 
 IMGS = ROOT / "ASSETS" / "footage" / "ai" / "01"
-VOICE = ROOT / "ASSETS" / "voiceovers" / "59c874fccd7fa045.mp3"  # Kerem, 62,6 sn
+VOICE = ROOT / "ASSETS" / "voiceovers" / "971d38f9cc0e4eb6.mp3"  # Emin Efendi, 59,4 sn
 RAW = ROOT / "RENDER" / "drafts" / "formlabx_01_kas_agrisi_taslak.mp4"
 OUT = ROOT / "RENDER" / "drafts" / "formlabx_01_kas_agrisi_sesli.mp4"
 SHARE = ROOT / "RENDER" / "final" / "formlabx_01_kas_agrisi.mp4"
@@ -28,16 +28,17 @@ f_sym = F(SANS, 70, 600)  # ≠ gibi semboller için (serif fontta yok)
 class Draft01(Draft):
     # Sahne sınırları seslendirmedeki cümle başlangıçlarına göre (sessizlik analizi)
     SCENES = [
-        ("hook", 0.0, 4.6),
-        ("myth", 4.6, 10.7),
-        ("doms", 10.7, 17.4),
-        ("doms2", 17.4, 24.1),
-        ("adapt", 24.1, 32.7),
-        ("study", 32.7, 47.6),
-        ("log", 47.6, 53.0),
-        ("progress", 53.0, 57.0),
-        ("close", 57.0, 61.5),
-        ("outro", 61.5, 65.5),
+        # Emin Efendi sesine göre (src/video_renderer/retime.py ile hizalandı)
+        ("hook", 0.0, 4.96),
+        ("myth", 4.96, 10.23),
+        ("doms", 10.23, 15.84),
+        ("doms2", 15.84, 23.54),
+        ("adapt", 23.54, 30.51),
+        ("study", 30.51, 45.01),
+        ("log", 45.01, 50.22),
+        ("progress", 50.22, 54.03),
+        ("close", 54.03, 58.28),
+        ("outro", 58.28, 62.28),
     ]
     TAG = "FİTNESS MİTİ"
     SOURCES = "Schoenfeld & Contreras 2013 · Flann ve ark. 2011"
@@ -189,10 +190,10 @@ def cues():
     S = Draft01.SCENES
     cuts = [a for _, a, _ in S[1:-1]]
     extra = [
-        (32.7 + 0.25, "blip", -18),                          # derleme etiketi
-        (36.4 - 1.5, "riser", -17), (36.4, "impact", -12),   # "Kas ağrısı ≠ kas büyümesi"
-        (47.6 + 2.8, "blip", -19), (47.6 + 3.6, "blip", -19), (47.6 + 4.4, "blip", -18),
-        (57.0 + 3.4, "impact", -14),                        # "ilerleme."
+        (30.77, "blip", -18),                               # derleme etiketi
+        (34.0 - 1.5, "riser", -17), (34.0, "impact", -12),   # "Kas ağrısı ≠ kas büyümesi"
+        (47.74, "blip", -19), (48.5, "blip", -19), (49.26, "blip", -18),
+        (57.75, "impact", -14),                              # "ilerleme."
     ]
     return sd.standard_cues(cuts, S[-1][1], extra)
 

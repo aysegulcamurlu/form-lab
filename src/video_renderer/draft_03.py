@@ -17,7 +17,7 @@ from src.video_renderer.draft_02 import (
 )
 
 IMGS = ROOT / "ASSETS" / "footage" / "ai" / "03"
-VOICE = ROOT / "ASSETS" / "voiceovers" / "df911bb3e6a40af2.mp3"  # Kerem, 66,5 sn
+VOICE = ROOT / "ASSETS" / "voiceovers" / "f0257777d15a4227.mp3"  # Emin Efendi, 61,1 sn
 RAW = ROOT / "RENDER" / "drafts" / "formlabx_03_protein_taslak.mp4"
 OUT = ROOT / "RENDER" / "drafts" / "formlabx_03_protein_sesli.mp4"
 SHARE = ROOT / "RENDER" / "final" / "formlabx_03_protein.mp4"
@@ -28,17 +28,18 @@ f_s46b = F(SANS, 46, 800)
 
 class Draft03(Draft):
     SCENES = [
-        ("hook", 0.0, 3.0),
-        ("opinions", 3.0, 7.9),
-        ("study", 7.9, 19.5),
-        ("curve", 19.5, 32.0),
-        ("example", 32.0, 34.8),
-        ("example2", 34.8, 38.0),
-        ("upper", 38.0, 46.0),
-        ("beyond", 46.0, 50.5),
-        ("train", 50.5, 59.9),
-        ("warn", 59.9, 65.3),
-        ("outro", 65.3, 69.3),
+        # Emin Efendi sesine göre (src/video_renderer/retime.py ile hizalandı)
+        ("hook", 0.0, 2.69),
+        ("opinions", 2.69, 7.09),
+        ("study", 7.09, 18.83),
+        ("curve", 18.83, 30.29),
+        ("example", 30.29, 32.68),
+        ("example2", 32.68, 35.44),
+        ("upper", 35.44, 43.41),
+        ("beyond", 43.41, 47.42),
+        ("train", 47.42, 54.78),
+        ("warn", 54.78, 60.01),
+        ("outro", 60.01, 64.01),
     ]
     TAG = "BESLENME"
     SOURCES = "Morton ve ark., Br J Sports Med, 2018 (meta-analiz)"
@@ -207,11 +208,11 @@ def cues():
     S = Draft03.SCENES
     cuts = [a for _, a, _ in S[1:-1]]
     extra = [
-        (7.9 + 4.0, "blip", -18), (7.9 + 6.0, "blip", -18),     # 49 / 1.863
-        (19.65 - 1.5, "riser", -17), (19.65, "impact", -12),     # "Sonuç?"
-        (19.5 + 5.6, "blip", -16),                               # 1,6 noktası
-        (34.8 + 0.15, "impact", -15),                            # ≈ 112 g
-        (38.0 + 3.4, "blip", -17),                               # 2,2
+        (10.96, "blip", -18), (12.88, "blip", -18),             # 49 / 1.863
+        (19.0 - 1.5, "riser", -17), (19.0, "impact", -12),       # "Sonuç?"
+        (24.76, "blip", -16),                                    # 1,6 noktası
+        (32.81, "impact", -15),                                  # ≈ 112 g
+        (38.81, "blip", -17),                                    # 2,2
     ]
     return sd.standard_cues(cuts, S[-1][1], extra)
 

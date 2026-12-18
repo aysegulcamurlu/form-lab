@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "ASSETS" / "fonts"
 IMGS = ROOT / "ASSETS" / "footage" / "ai" / "02"
 OUT = ROOT / "RENDER" / "drafts" / "formlabx_02_hafif_agirlik_taslak.mp4"
-VOICE = ROOT / "ASSETS" / "voiceovers" / "6e36254f34966565.mp3"  # Kerem, 80,3 sn
+VOICE = ROOT / "ASSETS" / "voiceovers" / "dbd117a97703f472.mp3"  # Emin Efendi, 78,8 sn
 
 W, H, FPS = 1080, 1920, 30
 M = 90
@@ -196,13 +196,14 @@ class Fascicle:
 # ---------------------------------------------------------------- sahneler
 # Sahne sınırları seslendirmedeki cümle başlangıçlarına göre (sessizlik analizi)
 SCENES = [  # (ad, başlangıç, bitiş)
-    ("hook", 0.0, 8.3),
-    ("study", 8.3, 16.1),
-    ("data", 16.1, 36.8),
-    ("fiber", 36.8, 53.7),
-    ("strength", 53.7, 63.6),
-    ("apply", 63.6, 76.5),
-    ("outro", 76.5, 81.5),
+    # Emin Efendi sesine göre (src/video_renderer/retime.py ile hizalandı)
+    ("hook", 0.0, 9.63),
+    ("study", 9.63, 17.76),
+    ("data", 17.76, 39.23),
+    ("fiber", 39.23, 56.53),
+    ("strength", 56.53, 65.4),
+    ("apply", 65.4, 77.77),
+    ("outro", 77.77, 81.77),
 ]
 DURATION = SCENES[-1][2]
 XF = 0.6  # geçiş süresi
@@ -405,7 +406,13 @@ def render(dr, out, voice):
 
 
 def main():
+    from src.video_renderer import sound_design as sd
     render(Draft(), OUT, VOICE)
+    mixed = OUT.with_name("formlabx_02_hafif_agirlik_sesli.mp4")
+    sd.mix(OUT, VOICE, DURATION, sd.cue_list_02(), mixed)
+    share = ROOT / "RENDER" / "final" / "formlabx_02_hafif_agirlik.mp4"
+    share.parent.mkdir(parents=True, exist_ok=True)
+    sd.compact(mixed, share)
 
 
 if __name__ == "__main__":

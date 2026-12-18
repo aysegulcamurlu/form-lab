@@ -169,18 +169,18 @@ def build_library() -> dict[str, np.ndarray]:
 
 # ---------- #02 zaman çizelgesi ----------
 # (saniye, efekt, ses seviyesi dB). Whoosh'un zirvesi sahne sınırına denk gelir.
-SCENE_CUTS = [8.3, 16.1, 36.8, 53.7, 63.6]
+SCENE_CUTS = [9.63, 17.76, 39.23, 56.53, 65.4]  # Emin Efendi sesine göre
 
 
 def cue_list_02():
     cues = [(0.0, "impact", -10)]
     cues += [(c - 0.6 * 1.2, "whoosh", -14) for c in SCENE_CUTS]
-    cues += [(16.1 + 0.4, "blip", -18), (16.1 + 6.2, "blip", -18)]   # iki grubun rakamları
-    cues += [(31.76 - 1.5, "riser", -16), (31.76, "impact", -11)]   # "Sonuç?"
-    cues += [(33.2, "blip", -17)]                                     # çubuklar tamamlandı
-    r0, r1 = 36.8 + 3.6, 36.8 + 16.0                                  # tekrar sayacı 01→15
+    cues += [(18.17, "blip", -18), (24.07, "blip", -18)]             # iki grubun rakamları
+    cues += [(35.29 - 1.5, "riser", -16), (35.29, "impact", -11)]   # "Sonuç?"
+    cues += [(35.85, "blip", -17)]                                    # çubuklar tamamlandı
+    r0, r1 = 39.23 + 3.6, 39.23 + 16.0                                # tekrar sayacı 01→15
     cues += [(r0 + (r1 - r0) * k / 14, "tick", -22) for k in range(15)]
-    cues += [(76.5 - 0.6 * 1.2, "whoosh", -14), (76.8, "logo", -9)]
+    cues += [(77.77 - 0.6 * 1.2, "whoosh", -14), (78.07, "logo", -9)]
     return cues
 
 
@@ -261,7 +261,7 @@ def mix_02():
 
     # Eski seslendirmenin sonundaki "Form Lab Ekis. Bilimin ışığında geliş." kısmı
     # kesilir (76,7 sn'den itibaren). Yeni seslendirmelerde metin zaten "FORM LABX." ile biter.
-    mix(OUT, VOICE, DURATION, cue_list_02(), OUT.with_name(OUT.stem + "_sesli.mp4"), voice_end=76.65)
+    mix(OUT, VOICE, DURATION, cue_list_02(), OUT.with_name(OUT.stem + "_sesli.mp4"))
 
 
 if __name__ == "__main__":
